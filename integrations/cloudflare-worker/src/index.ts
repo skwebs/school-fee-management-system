@@ -15,6 +15,10 @@ export default {
       return json({ ok: false, error: "Method not allowed." }, 405);
     }
 
+    if (!env.NEXT_APP_API_KEY || !env.GAS_WEB_APP_URL || !env.GAS_SHARED_SECRET) {
+      return json({ ok: false, error: "Bridge configuration is incomplete." }, 503);
+    }
+
     const authorization = request.headers.get("Authorization");
     if (!authorization || authorization !== `Bearer ${env.NEXT_APP_API_KEY}`) {
       return json({ ok: false, error: "Unauthorized." }, 401);
