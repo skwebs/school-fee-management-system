@@ -13,3 +13,6 @@ Thumbs.db
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Cloudflare Workers local development state
+/integrations/cloudflare-worker/.wrangler/

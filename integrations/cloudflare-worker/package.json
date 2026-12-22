@@ -9,5 +9,8 @@
   "devDependencies": {
     "typescript": "^5.9.3",
     "wrangler": "^4.56.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261217.1": true
   }
 }
