@@ -1,0 +1,3 @@
+export default function FeeCollectionPage() {
+  return <section className="page-stack"><div className="page-heading"><div><p className="eyebrow">Collections</p><h1>Fee collection</h1><p className="page-description">Record a student payment against the correct session and billing month.</p></div></div><div className="panel section-placeholder"><span className="status-dot" /><div><h2>Payment entry is not enabled yet</h2><p>Payment entry will be enabled after server-side authentication and the Google Sheets payment repository are configured. No payment can be recorded in this preview.</p></div></div></section>;
+}

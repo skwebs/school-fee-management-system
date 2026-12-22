@@ -1,0 +1,3 @@
+export default function StudentsPage() {
+  return <section className="page-stack"><div className="page-heading"><div><p className="eyebrow">Session records</p><h1>Students</h1><p className="page-description">Manage student identity, class placement, and session-specific details.</p></div></div><div className="panel section-placeholder"><span className="status-dot" /> <div><h2>Student register is not connected</h2><p>Connect an academic-session workbook before reading or changing student records. Student IDs and class-sheet mappings will follow the approved workbook specification.</p></div></div></section>;
+}

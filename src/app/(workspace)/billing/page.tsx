@@ -1,0 +1,3 @@
+export default function BillingPage() {
+  return <section className="page-stack"><div className="page-heading"><div><p className="eyebrow">Monthly operations</p><h1>Monthly billing</h1><p className="page-description">Preview eligible tuition and vehicle charges before generating immutable snapshots.</p></div></div><div className="panel section-placeholder"><span className="status-dot" /><div><h2>Billing requires a verified session</h2><p>Billing preview will use join and leave months, vehicle service dates, and the configured class fee setup. Existing month/class billing will be checked before any write.</p></div></div></section>;
+}
