@@ -9,7 +9,7 @@ type HealthRequest = { action: "workspace.health" };
 const json = (body: unknown, status = 200): Response =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-export default {
+const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method !== "POST") {
       return json({ ok: false, error: "Method not allowed." }, 405);
@@ -62,3 +62,5 @@ export default {
     }
   },
 };
+
+export default worker;
