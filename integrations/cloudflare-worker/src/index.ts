@@ -57,4 +57,4 @@ export default {
       return json({ ok: false, error: "Google workspace service could not be reached." }, 502);
     }
   },
-} satisfies ExportedHandler<Env>;
+};
