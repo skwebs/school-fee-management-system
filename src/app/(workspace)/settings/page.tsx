@@ -1,11 +1,58 @@
-const integrations = [
-  { label: "Service account email", configured: Boolean(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL) },
-  { label: "Service account private key", configured: Boolean(process.env.GOOGLE_PRIVATE_KEY) },
-  { label: "Drive parent folder", configured: Boolean(process.env.GOOGLE_DRIVE_PARENT_FOLDER_ID) },
-  { label: "Master spreadsheet template", configured: Boolean(process.env.GOOGLE_SHEETS_TEMPLATE_ID) },
-];
+import { checkGoogleBridgeHealth } from "@/lib/google-bridge";
 
-export default function SettingsPage() {
-  const ready = integrations.every((item) => item.configured);
-  return <section className="page-stack"><div className="page-heading"><div><p className="eyebrow">Workspace configuration</p><h1>Settings</h1><p className="page-description">Configure the server-side Google integration before connecting a session.</p></div></div><section className="panel settings-panel"><div className="settings-heading"><div><h2>Google Workspace integration</h2><p>Only configuration presence is shown. Secret values are never rendered in the browser.</p></div><span className={`config-badge ${ready ? "config-ready" : "config-pending"}`}>{ready ? "Configured" : "Setup required"}</span></div><div className="integration-list">{integrations.map((item) => <div className="integration-row" key={item.label}><span className="integration-indicator" data-ready={item.configured} /><span>{item.label}</span><span className="integration-status">{item.configured ? "Present" : "Missing"}</span></div>)}</div><p className="settings-footnote">Add values to <code>.env.local</code> on the server. Never prefix these variables with <code>NEXT_PUBLIC_</code> and never commit the file.</p></section><section className="panel settings-panel"><h2>Session model</h2><p>Each academic session uses an independent workbook created from the approved template inside the configured Drive parent folder. A session registry will retain only workbook metadata and lifecycle status, not duplicate financial records.</p></section></section>;
+export default async function SettingsPage() {
+  const connection = await checkGoogleBridgeHealth();
+  const configured = connection.status !== "not_configured";
+  const connected = connection.status === "connected";
+
+  return (
+    <section className="page-stack">
+      <div className="page-heading">
+        <div>
+          <p className="eyebrow">Workspace configuration</p>
+          <h1>Settings</h1>
+          <p className="page-description">Verify the private connection to the configured Google Drive folder and master workbook.</p>
+        </div>
+      </div>
+
+      <section className="panel settings-panel">
+        <div className="settings-heading">
+          <div>
+            <h2>Google workspace connection</h2>
+            <p>Checks run on the server. Google credentials and bridge secrets are never sent to the browser.</p>
+          </div>
+          <span className={`config-badge ${connected ? "config-ready" : "config-pending"}`}>
+            {connected ? "Connected" : configured ? "Connection failed" : "Setup required"}
+          </span>
+        </div>
+
+        <div className="integration-list">
+          <div className="integration-row">
+            <span className="integration-indicator" data-ready={configured} />
+            <span>Cloudflare bridge configuration</span>
+            <span className="integration-status">{configured ? "Configured" : "Missing"}</span>
+          </div>
+          <div className="integration-row">
+            <span className="integration-indicator" data-ready={connected} />
+            <span>Google Drive and Sheets access</span>
+            <span className="integration-status">{connected ? "Verified" : "Not verified"}</span>
+          </div>
+        </div>
+
+        {connection.status === "connected" ? (
+          <p className="settings-footnote">
+            Drive folder: <strong>{connection.folderName}</strong><br />
+            Master template: <strong>{connection.templateName}</strong>
+          </p>
+        ) : (
+          <p className="settings-footnote">{connection.message}</p>
+        )}
+      </section>
+
+      <section className="panel settings-panel">
+        <h2>Session model</h2>
+        <p>Each academic session will use an independent workbook created from the approved template inside the fixed Drive parent folder. The application will retain session metadata and lifecycle status without duplicating financial records.</p>
+      </section>
+    </section>
+  );
 }
